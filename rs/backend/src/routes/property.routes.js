@@ -1,0 +1,2 @@
+import {Router} from 'express';import {list,getOne,create,update,remove} from '../controllers/property.controller.js';import {protect,adminOnly,optionalAuth} from '../middleware/auth.js';
+const r=Router();r.get('/',optionalAuth,list);r.get('/:idOrSlug',optionalAuth,getOne);r.post('/',protect,adminOnly,create);r.put('/:id',protect,adminOnly,update);r.delete('/:id',protect,adminOnly,remove);export default r;

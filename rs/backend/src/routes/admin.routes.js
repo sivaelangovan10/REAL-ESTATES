@@ -1,0 +1,2 @@
+import {Router} from 'express';import * as c from '../controllers/admin.controller.js';import {protect,adminOnly} from '../middleware/auth.js';
+const r=Router();r.use(protect,adminOnly);r.get('/stats',c.stats);r.get('/enquiries',c.enquiries);r.patch('/enquiries/:id',c.updateEnquiry);r.delete('/enquiries/:id',c.deleteEnquiry);r.get('/bookings',c.bookings);r.patch('/bookings/:id',c.updateBooking);r.get('/users',c.users);r.patch('/users/:id',c.updateUser);r.delete('/users/:id',c.deleteUser);export default r;

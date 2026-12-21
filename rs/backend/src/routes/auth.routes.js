@@ -1,0 +1,2 @@
+import {Router} from 'express';import {register,login,logout,me,forgot,reset} from '../controllers/auth.controller.js';import {protect} from '../middleware/auth.js';import {optionalAuth} from '../middleware/auth.js';
+const r=Router();r.post('/register',register);r.post('/login',login);r.post('/logout',protect,logout);r.get('/me',protect,me);r.post('/forgot-password',forgot);r.post('/reset-password/:token',reset);export default r;

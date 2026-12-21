@@ -1,0 +1,17 @@
+{
+  "installCommand": "npm ci --prefix backend && npm ci --prefix real-estates",
+  "buildCommand": "npm run build --prefix real-estates",
+  "outputDirectory": "real-estates/dist",
+  "functions": {
+    "api/[...path].js": {
+      "maxDuration": 30,
+      "includeFiles": "backend/src/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

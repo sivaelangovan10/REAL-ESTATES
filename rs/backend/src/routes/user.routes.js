@@ -1,0 +1,2 @@
+import {Router} from 'express';import * as c from '../controllers/user.controller.js';import {protect} from '../middleware/auth.js';
+const r=Router();r.use(protect);r.put('/me',c.profile);r.put('/me/password',c.password);r.get('/me/wishlist',c.wishlist);r.post('/me/wishlist/:propertyId',c.addWish);r.delete('/me/wishlist/:propertyId',c.delWish);r.get('/me/saved',c.saved);r.post('/me/saved/:propertyId',c.addSaved);r.delete('/me/saved/:propertyId',c.delSaved);export default r;

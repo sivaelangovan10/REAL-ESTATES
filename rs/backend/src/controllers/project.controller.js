@@ -1,0 +1,6 @@
+import mongoose from 'mongoose';import Project from '../models/Project.js';import {ok,pageResult,asyncHandler} from '../utils/http.js';
+export const list=asyncHandler(async(req,res)=>{const page=Math.max(1,+req.query.page||1),limit=Math.min(50,Math.max(1,+req.query.limit||9)),filter={};if(req.query.status)filter.status=req.query.status;const [data,total]=await Promise.all([Project.find(filter).sort({createdAt:-1}).skip((page-1)*limit).limit(limit),Project.countDocuments(filter)]);pageResult(res,data,page,limit,total);});
+export const getOne=asyncHandler(async(req,res)=>{const key=req.params.idOrSlug;const p=await Project.findOne({$or:[{slug:key},...(mongoose.isValidObjectId(key)?[{_id:key}]:[])]});if(!p)return res.status(404).json({success:false,message:'Project not found.'});ok(res,p);});
+export const create=asyncHandler(async(req,res)=>ok(res,await Project.create(req.body),'Project created.'));
+export const update=asyncHandler(async(req,res)=>{const p=await Project.findByIdAndUpdate(req.params.id,req.body,{new:true,runValidators:true});if(!p)return res.status(404).json({success:false,message:'Project not found.'});ok(res,p);});
+export const remove=asyncHandler(async(req,res)=>{const p=await Project.findByIdAndDelete(req.params.id);if(!p)return res.status(404).json({success:false,message:'Project not found.'});ok(res,null,'Project deleted.');});

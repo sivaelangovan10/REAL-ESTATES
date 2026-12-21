@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-normal tracking-tight;
+  }
+  :focus-visible {
+    outline: 2px solid #b79a5b;
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: #dccb9f;
+    color: #0a0a0a;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[1440px] px-5 md:px-10 lg:px-16;
+  }
+  .section-y {
+    @apply py-20 md:py-28;
+  }
+  .field-input {
+    @apply w-full border border-line bg-white px-4 py-3 text-base text-ink placeholder:text-stone/60 transition-colors focus:border-ink focus:outline-none;
+  }
+  .field-input[aria-invalid='true'] {
+    @apply border-red-700;
+  }
+  .text-link {
+    @apply underline decoration-gold decoration-1 underline-offset-4 transition-colors hover:text-gold-deep;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
